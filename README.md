@@ -10,7 +10,9 @@ A first-person basketball game for **Meta Quest 3S**. Chase a high score against
 
 ## Gameplay video
 
-Recorded on Meta Quest 3S · 1 min 58 sec
+https://github.com/user-attachments/assets/b88ccb9c-244e-4e80-818b-0845ab6646be
+
+Recorded on Meta Quest 3S · 1 min 58 sec · [Open video separately](https://github.com/user-attachments/assets/b88ccb9c-244e-4e80-818b-0845ab6646be)
 
 | Time | Highlight |
 | --- | --- |
