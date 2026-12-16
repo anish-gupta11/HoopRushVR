@@ -6,9 +6,22 @@ A first-person basketball game for **Meta Quest 3S**. Chase a high score against
 
 **On Fire** · Make three baskets in a row to earn double points on subsequent baskets. One miss ends the streak.
 
-[Gameplay](#gameplay) · [Controls](#controls) · [Run locally](#run-locally) · [How shooting works](#how-shooting-works)
+[Watch gameplay](#gameplay-video) · [Screenshots](#screenshots) · [Controls](#controls) · [Run locally](#run-locally) · [How shooting works](#how-shooting-works)
 
-## Gameplay
+## Gameplay video
+
+https://github.com/user-attachments/assets/b88ccb9c-244e-4e80-818b-0845ab6646be
+
+Recorded on Meta Quest 3S · 1 min 58 sec · [Open video separately](https://github.com/user-attachments/assets/b88ccb9c-244e-4e80-818b-0845ab6646be)
+
+| Time | Highlight |
+| --- | --- |
+| 0:00 | Practice court and ball rack |
+| 0:13 | Start of the 60-second challenge |
+| 0:24 | On Fire streak and double points |
+| 1:08 | Around the World challenge |
+
+## Screenshots
 
 All five screenshots come from a Meta Quest 3S gameplay recording. Select any image to see the full frame.
 
