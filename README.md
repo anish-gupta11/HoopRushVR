@@ -2,7 +2,7 @@
 
 A first-person basketball game for **Meta Quest 3S**. Chase a high score against a moving hoop, practise your release or race around the court to sink five shots in order.
 
-![A flaming basketball lined up with the hoop, with 16 points and 40 seconds left on the clock](docs/screenshots/on-fire.jpg)
+![A flaming basketball drops through the net in front of the crowd, with 10 points and 45 seconds remaining](docs/screenshots/streak.png)
 
 **On Fire** · Make three baskets in a row to earn double points on subsequent baskets. One miss ends the streak.
 
@@ -25,9 +25,9 @@ Recorded on Meta Quest 3S · 1 min 58 sec · [Open video separately](https://git
 
 All five screenshots come from a Meta Quest 3S gameplay recording. Select any image to see the full frame.
 
-| Practice · Ball rack | Timed game · Double points |
+| Practice · Ball rack | Timed game · Aiming while On Fire |
 | :--- | :--- |
-| ![Three basketballs on the rack beside the court](docs/screenshots/ball-rack.jpg) | ![A flaming ball drops through the net as the score reaches 16](docs/screenshots/basket.jpg) |
+| ![Three basketballs on the rack beside the court](docs/screenshots/ball-rack.jpg) | ![A flaming basketball lined up with the hoop, with 16 points and 40 seconds left on the clock](docs/screenshots/on-fire.jpg) |
 | **Timed game · Round summary** | **Around the World · Shooting spots** |
 | ![Scoreboard showing 31 points, 11 baskets from 14 attempts and a best streak of five](docs/screenshots/results.jpg) | ![First-person view of the ball and numbered floor markers around the court](docs/screenshots/around-the-world.jpg) |
 
