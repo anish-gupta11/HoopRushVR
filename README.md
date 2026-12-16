@@ -1,35 +1,88 @@
 # Hoop Rush VR
 
-A basketball game for Meta Quest built in Unity with OpenXR and the XR Interaction Toolkit. Aim at the basket and release the trigger to shoot. The game assists the arc, but you still need to line up the shot.
+A first-person basketball game for **Meta Quest 3S**. Chase a high score against a moving hoop, practise your release or race around the court to sink five shots in order.
 
-## Play
+![A flaming basketball lined up with the hoop, with 16 points and 40 seconds left on the clock](docs/screenshots/on-fire.jpg)
 
-- **Game** — Score as many points as possible in 60 seconds. The hoop changes position at 6 points and starts swaying at 14.
-- **Practice** — Get used to aiming and releasing the ball without a countdown.
-- **Around the World** — Move between five shooting spots and make a basket from each one.
+**On Fire** · Make three baskets in a row to earn double points on subsequent baskets. One miss ends the streak.
 
-| Quest input | Action |
+[Gameplay](#gameplay) · [Controls](#controls) · [Run locally](#run-locally) · [How shooting works](#how-shooting-works)
+
+## Gameplay
+
+All five screenshots come from a Meta Quest 3S gameplay recording. Select any image to see the full frame.
+
+| Practice · Ball rack | Timed game · Double points |
+| :--- | :--- |
+| ![Three basketballs on the rack beside the court](docs/screenshots/ball-rack.jpg) | ![A flaming ball drops through the net as the score reaches 16](docs/screenshots/basket.jpg) |
+| **Timed game · Round summary** | **Around the World · Shooting spots** |
+| ![Scoreboard showing 31 points, 11 baskets from 14 attempts and a best streak of five](docs/screenshots/results.jpg) | ![First-person view of the ball and numbered floor markers around the court](docs/screenshots/around-the-world.jpg) |
+
+### Choose a mode
+
+- **Practice** — Take unlimited shots at a stationary hoop. The aiming guide previews the ball’s path as you line up each shot.
+- **60s Game** — Score as many points as possible in one minute. At six points the hoop starts changing position between baskets. At 14 it also sways while you aim.
+- **Around the World** — Walk or teleport to each numbered spot and score from all five in sequence. Cleared spots turn green. Try to beat your previous time.
+
+## Controls
+
+Choose a mode on the courtside scoreboard. For your first shot, hold the trigger to pick up a ball, point towards the rim and release. A full throwing motion is optional.
+
+| Quest Touch controller | Action |
 | --- | --- |
-| Trigger | Grab a ball, then release to shoot |
-| B / Y | Bring a free ball to the right / left hand, then grab it |
-| Left stick | Walk |
-| Right stick click | Toggle the aiming guide |
+| Trigger | Hold to grab, release to shoot |
+| Left stick | Walk around the court |
+| Right stick forward | Aim at the floor and release to teleport |
+| Right stick click | Toggle the aiming guide outside Practice |
+| A | Jump near the rim for a dunk |
+| B / Y | Call a ball to the right / left hand, then grab it with the trigger |
 | X | Restart the current mode |
 
-## Run in Unity
+## Run locally
 
-1. Open the cloned repository in Unity Hub with Unity **6000.6.9f1**. Allow Package Manager to restore dependencies.
-2. Open [Court.unity](Assets/Scenes/Court.unity) and press Play.
-3. In the Game view, press **Enter** to start and **K** to shoot in the direction the simulated headset faces. These shortcuts are Editor-only.
+**Unity 6000.6.9f1** · OpenXR 1.18.0 · XR Interaction Toolkit 3.6.1
 
-For a standalone Quest build, install Android Build Support with the SDK, NDK and OpenJDK. Switch to Android, then use **Hoop Rush → Quest → 1. Apply Quest Settings** followed by **2. Build APK**. The output is `Builds/HoopRush.apk`.
+```sh
+git clone https://github.com/anish-gupta11/HoopRushVR.git
+```
 
-## Development
+1. Add the cloned `HoopRushVR` folder to Unity Hub and open it with the editor version above.
+2. Let Unity restore the packages, then open [Assets/Scenes/Court.unity](Assets/Scenes/Court.unity).
+3. Press **Play** and focus the Game view. Press **Enter** to start a round and **K** to shoot in the direction the simulated headset faces.
 
-Run **Hoop Rush → Run Rule Tests** and **Hoop Rush → Run Scoring Check** in the Editor. Check controller feel and comfort separately on the headset.
+### Build for Quest
 
-[Gameplay scripts](Assets/Scripts) handle shooting, scoring and difficulty. [Editor tools](Assets/Editor) build the scene and run checks. **Build Court Scene** regenerates the court, so save any manual scene edits elsewhere first.
+1. In Unity Hub, add **Android Build Support**, including the Android SDK, NDK and OpenJDK.
+2. In Unity, switch the active build profile to **Android**.
+3. Select **Hoop Rush → Quest → 1. Apply Quest Settings**, then **2. Build APK**.
+4. Connect a developer-enabled Quest over USB, approve USB debugging in the headset and install the build from the repository root with Android Platform Tools.
+
+```sh
+adb install -r Builds/HoopRush.apk
+```
+
+## How shooting works
+
+The player controls direction. [ShotAssist](Assets/Scripts/ShotAssist.cs) uses the controller’s pointing direction for a gentle release and the hand’s travel direction for a faster throw. Aiming wide still produces a miss.
+
+A moving hoop makes flight time part of the calculation. [ShotMath](Assets/Scripts/ShotMath.cs) estimates how long the ball will be airborne, predicts where the rim will be at that moment and repeats the calculation to refine the target. The aiming guide uses the same calculation.
+
+| Timed level | Score | Hoop movement | Aim tolerance at the rim |
+| --- | ---: | --- | ---: |
+| 1 | 0–5 | Stationary | 55 cm |
+| 2 | 6–13 | Moves between baskets | 38 cm |
+| 3 | 14+ | Moves between baskets and sways | 25 cm |
+
+[Basketball](Assets/Scripts/Basketball.cs) records the horizontal distance to the rim at release. A regular basket is worth two points inside three metres and three points from three metres or farther. Moving after release cannot change the shot’s value.
+
+### Development checks
+
+Use **Hoop Rush → Run Rule Tests** for gameplay rules and **Run Scoring Check** for a simulated round. Check grip, release timing and movement comfort on the headset.
+
+The [scene builder](Assets/Editor/HoopRushSceneBuilder.cs) generates the court, crowd and scoreboard. **Build Court Scene** overwrites the saved court. Commit manual scene edits before regenerating it.
 
 ## Credits
 
-Developed by Anish Gupta for EEEM067 at the University of Surrey with AI assistance in coding and debugging. See [asset credits](Assets/ThirdParty/CREDITS.md) for the Poly Haven textures. Unity samples and TextMesh Pro resources retain their respective licences.
+Developed by **Anish Gupta** for *EEEM067 — AR, VR and the Metaverse* at the University of Surrey, with AI assistance in coding and debugging.
+
+The court uses [Poly Haven’s Laminate Floor 02](Assets/ThirdParty/CREDITS.md) textures under CC0. Unity samples and TextMesh Pro resources retain their respective licences.
